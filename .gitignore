@@ -55,3 +55,6 @@ redis_data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local Study References (not pushed to our repo)
+reference/

@@ -1,26 +1,35 @@
-# OpsBrain AI — Autonomous Enterprise Support & Operations Copilot
+# AgenticFoundry — Multi-Tenant Agent Operating System & Studio
 
-> **Project Goal:** Build an industry-grade, multi-tenant, sellable AI-native B2B SaaS application from scratch while mastering the modern Agentic AI engineering stack.
-
----
-
-## What We Are Building
-
-**OpsBrain AI** is a B2B SaaS platform that companies connect to their internal knowledge base (SOPs, runbooks, product docs, policies) and operational tools (databases, issue trackers, CRMs, Slack/email) so autonomous AI agents can:
-
-1. **Answer & Cite Accurately (Production RAG):** Resolve customer and internal employee questions using tenant-isolated hybrid search, reranking, and strict source citations.
-2. **Execute Multi-Step Workflows Safely (LangGraph + HITL):** Triage issues, check live databases, draft actions (refunds, ticket escalations, order updates), pause for **Human-in-the-Loop (HITL)** approval on high-risk actions, and resume seamlessly from persistent state.
-3. **Plug Into Any Company Stack (MCP):** Expose internal tools and let enterprise customers connect external tools via standardized **Model Context Protocol (MCP)** servers.
-4. **Collaborate Across Specialized Agents (A2A):** Delegate work between independent agents (*Research Agent*, *Ops Action Agent*, *Compliance/QA Agent*) using Google's **Agent-to-Agent (A2A)** protocol.
-5. **Monitor Cost, Quality & Compliance (Langfuse + Guardrails):** Trace every LLM call, tool invocation, and agent hop; meter token/dollar usage per tenant for SaaS billing; enforce PII/prompt-injection guardrails; run automated evals.
+> **Project Goal:** Build a lean, production-grade, sellable **AI Agent Operating System ("Agent-as-a-Service" Studio)** from scratch while mastering the full modern Agentic AI engineering stack. Inspired by enterprise platforms like *Infosys Agentic Foundry*, re-engineered without heavy legacy bloat and upgraded with **LangGraph Time-Travel debugging, Shadow-Mode MCP sandboxing, and native A2A federation**.
 
 ---
 
-## Why This Project Is Both Industry-Grade & Sellable
+## Why AgenticFoundry?
 
-- **Real B2B Value:** Replaces brittle rule-based chatbots and manual L1/L2 support/ops triage.
-- **Built for Multi-Tenancy:** Every table, vector index, Redis key, MCP scope, and Langfuse trace is isolated by `org_id`.
-- **Production Architecture:** Async FastAPI, Postgres + pgvector, Redis + background workers, SSE streaming, Docker Compose, GitHub Actions CI/CD, and cloud deployment.
+Most tutorials build a single hardcoded chatbot. **AgenticFoundry** is the **factory and runtime platform** that lets you design, test, govern, and deploy *any* production AI agent—solving two goals at once:
+
+1. **Learn Every Agentic Pattern Deeply:** Instead of guessing how patterns work, you build an engine that runs **ReAct**, **ReAct-Critic**, **Planner-Executor**, **Planner-Executor-Critic**, and **Supervisor/Meta** templates side-by-side—along with dual memory, MCP sandboxing, A2A agent networks, and ground-truth evals.
+2. **Sell Real Value to Clients ("Agency-in-a-Box" / Agent-as-a-Service):** Instead of rebuilding boilerplate for every client, spin up an isolated tenant (`org_id`), upload their documents, connect their business tools via MCP, prove accuracy with automated Ground-Truth Evals, and deliver a live API + embeddable widget with token/cost tracking.
+
+---
+
+## Core Platform Capabilities
+
+1. **Multi-Pattern Agent Template Engine (`LangGraph`):**
+   - Selectable architectural templates: **ReAct**, **ReAct-Critic**, **Planner-Executor**, **Planner-Executor-Critic**, and **Meta / Supervisor**.
+   - Persistent `PostgresSaver` checkpointing, **Human-in-the-Loop (HITL)** approval gates before risky actions, and **Time-Travel Replay** (rewind any run to step $k$, tweak state/prompt, fork a new run, and diff outcomes).
+2. **Multi-LLM Gateway & FinOps Router (`LangChain`):**
+   - Provider-agnostic routing (cheap/fast models for classification & routing; frontier models for complex planning/critique), automatic retries & fallbacks, Pydantic structured outputs, and strict per-tenant token/USD metering.
+3. **Dual Memory & Hybrid Knowledge Engine (`RAG`):**
+   - **Semantic Knowledge Base:** `pgvector` + BM25 Hybrid Search (RRF) + Cross-Encoder Reranking with inline document provenance and strict `org_id` tenant isolation.
+   - **Episodic Memory:** Captures past task trajectories, tool outcomes, and human corrections so agents improve across sessions.
+4. **Versioned Tool & MCP Hub + Shadow-Mode Sandbox (`MCP`):**
+   - Register custom Python tools (with version history, rollback safeguards, and isolated sandbox execution) and connect external **Model Context Protocol (MCP)** servers.
+   - **Shadow-Mode Dry Runs:** Test tool calls in a simulated sandbox (inspecting exact payload & state diffs) before unlocking production credentials for a client.
+5. **Native Agent-to-Agent Federation (`A2A`):**
+   - Any agent built in AgenticFoundry can publish an **Agent Card** (`/.well-known/agent.json`), allowing specialized agents to discover, delegate, and verify work over Google's **A2A** protocol.
+6. **Governance, Ground-Truth Evals & AaaS Delivery (`Langfuse` + RBAC):**
+   - 5-tier **RBAC** (`super_admin`, `admin`, `developer`, `operator`, `auditor`), PII & prompt-injection guardrails, per-tenant FinOps budget circuit-breakers, automated Ground-Truth + LLM-as-a-judge regression gates, and 1-click **Agent-as-a-Service (AaaS)** API/widget deployment.
 
 ---
 
@@ -28,39 +37,38 @@
 
 | Layer | Technology |
 | :--- | :--- |
-| **API & Backend** | FastAPI, Pydantic v2, SQLAlchemy 2.0 (async), Alembic, PostgreSQL, Redis, ARQ/Celery |
-| **LLM & Extraction** | LangChain (LCEL, structured outputs, model router, document loaders) |
-| **Retrieval (RAG)** | pgvector / Qdrant, Hybrid Search (Dense + BM25), Cross-Encoder Reranking, RAGAS |
-| **Agent Orchestration** | LangGraph (StateGraph, Postgres Checkpointer, CRAG, Human-in-the-Loop interrupts) |
-| **Tool Protocol** | MCP (Model Context Protocol — custom servers + client runtime) |
-| **Multi-Agent Protocol** | A2A (Agent Cards, task lifecycle, cross-service delegation) |
-| **Observability & Evals** | Langfuse (tracing, prompt management, per-tenant cost tracking, evals) |
-| **Safety & Security** | JWT + API Keys, RBAC, Rate Limiting, PII redaction, Prompt-injection guardrails |
-| **Frontend & Billing** | Next.js (Copilot Inbox, Knowledge Manager, Approval Queue, Usage Dashboard), Stripe-ready metering |
-| **Infra & DevOps** | Docker, Docker Compose, pytest, ruff, mypy, GitHub Actions |
+| **API & Async Runtime** | FastAPI, Pydantic v2, SQLAlchemy 2.0 (async), Alembic, PostgreSQL, Redis Streams, ARQ/Celery, SSE |
+| **Multi-LLM Gateway** | LangChain (LCEL, tiered model router, structured outputs, fallback chains, token/cost metering) |
+| **Memory & Knowledge (RAG)** | `pgvector`, BM25 Hybrid Search (RRF), Episodic Memory Store, Cross-Encoder Reranking, RAGAS |
+| **Agent Pattern Engine** | LangGraph (StateGraph templates, `PostgresSaver`, HITL interrupts, Time-Travel fork/replay) |
+| **Tool & Sandbox Hub** | MCP (Tool registry, versioning & rollback, sandboxed code execution, Shadow-Mode dry runs) |
+| **Multi-Agent Interop** | A2A (Agent Cards `/.well-known/agent.json`, async task lifecycle, cross-agent delegation) |
+| **Observability, Evals & Safety** | Langfuse (distributed tracing, FinOps circuit-breakers), Ground-Truth Eval Harness, PII/Injection Guardrails |
+| **Studio UI & Client Portal** | Next.js (Agent Template Builder, Live Graph & Time-Travel Diff Viewer, Eval Studio, AaaS Client Portal) |
+| **Infra & DevOps** | Docker, Docker Compose, `uv`, `pytest`, `ruff`, `mypy`, GitHub Actions CI/CD |
 
 ---
 
-## Target Monorepo Structure (Will Grow Phase by Phase)
+## Target Monorepo Structure (Grows Phase by Phase)
 
 ```text
-opsbrain-ai/
+agenticfoundry/ (workspace: opsbrain-ai)
 ├── README.md
 ├── ROADMAP.md
 ├── CONVERSATION_LOG.md
 ├── docker-compose.yml
 ├── .env.example
 ├── apps/
-│   ├── api/                 # FastAPI multi-tenant gateway & SSE streaming
-│   ├── worker/              # Async ingestion, evals & background jobs
-│   ├── agents/              # LangGraph orchestrator + A2A specialized agents
-│   ├── mcp-servers/         # Custom MCP servers (Ops DB, Ticketing, Docs)
-│   └── web/                 # Next.js SaaS dashboard & embeddable widget
+│   ├── api/                 # FastAPI multi-tenant gateway, RBAC, AaaS endpoints & SSE streaming
+│   ├── worker/              # Async Redis Streams/ARQ workers: ingestion, batch runs & eval jobs
+│   ├── agents/              # LangGraph agent pattern templates + A2A federation services
+│   ├── mcp-hub/             # Tool registry, sandboxed code runner, Shadow-Mode & MCP connectors
+│   └── web/                 # Next.js AgenticFoundry Studio, Eval Dashboard & Client AaaS Portal
 ├── packages/
-│   └── shared/              # Shared schemas, config, logging, guardrails
+│   └── shared/              # Shared schemas, tenant context, guardrails, metering & receipts
 ├── tests/
 │   ├── unit/
 │   ├── integration/
-│   └── evals/               # Golden datasets & LLM-as-a-judge regression suite
+│   └── evals/               # Ground-truth datasets & LLM-as-a-judge regression suite
 └── .github/workflows/       # CI/CD pipelines
 ```
